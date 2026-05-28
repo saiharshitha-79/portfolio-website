@@ -34,7 +34,8 @@ const Certifications = () => {
   useEffect(() => {
     const fetchCerts = async () => {
       try {
-        const res = await axios.get('http://localhost:5000/api/certifications');
+        const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+        const res = await axios.get(`${API_URL}/api/certifications`);
         if (res.data && res.data.length > 0) {
           setCerts(res.data);
         } else {

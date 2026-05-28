@@ -29,11 +29,12 @@ const AdminDashboard = () => {
 
   const fetchData = async () => {
     try {
+      const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
       const config = { headers: { Authorization: `Bearer ${token}` } };
       const [projRes, msgRes, certRes] = await Promise.all([
-        axios.get('http://localhost:5000/api/projects'),
-        axios.get('http://localhost:5000/api/contact', config),
-        axios.get('http://localhost:5000/api/certifications')
+        axios.get(`${API_URL}/api/projects`),
+        axios.get(`${API_URL}/api/contact`, config),
+        axios.get(`${API_URL}/api/certifications`)
       ]);
       setProjects(projRes.data);
       setMessages(msgRes.data);
@@ -55,9 +56,10 @@ const AdminDashboard = () => {
   const handleAddProject = async (e) => {
     e.preventDefault();
     try {
+      const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
       const config = { headers: { Authorization: `Bearer ${token}` } };
       const payload = { ...newProject, technologies: newProject.technologies.split(',').map(t => t.trim()) };
-      await axios.post('http://localhost:5000/api/projects', payload, config);
+      await axios.post(`${API_URL}/api/projects`, payload, config);
       toast.success('Project added');
       setNewProject({ title: '', description: '', image: '', technologies: '', githubLink: '', liveDemoLink: '' });
       fetchData();
@@ -68,8 +70,9 @@ const AdminDashboard = () => {
 
   const handleDeleteProject = async (id) => {
     try {
+      const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
       const config = { headers: { Authorization: `Bearer ${token}` } };
-      await axios.delete(`http://localhost:5000/api/projects/${id}`, config);
+      await axios.delete(`${API_URL}/api/projects/${id}`, config);
       toast.success('Project deleted');
       fetchData();
     } catch (err) {
@@ -80,8 +83,9 @@ const AdminDashboard = () => {
   const handleAddCert = async (e) => {
     e.preventDefault();
     try {
+      const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
       const config = { headers: { Authorization: `Bearer ${token}` } };
-      await axios.post('http://localhost:5000/api/certifications', newCert, config);
+      await axios.post(`${API_URL}/api/certifications`, newCert, config);
       toast.success('Certification added');
       setNewCert({ title: '', issuer: '', date: '', url: '' });
       fetchData();
@@ -92,8 +96,9 @@ const AdminDashboard = () => {
 
   const handleDeleteCert = async (id) => {
     try {
+      const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
       const config = { headers: { Authorization: `Bearer ${token}` } };
-      await axios.delete(`http://localhost:5000/api/certifications/${id}`, config);
+      await axios.delete(`${API_URL}/api/certifications/${id}`, config);
       toast.success('Certification deleted');
       fetchData();
     } catch (err) {
